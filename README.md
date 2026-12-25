@@ -30,9 +30,10 @@ Here is an example of the returned result by using the GlobalExceptionHandler:
 //500 internal server error
 {
     "type": "https://tools.ietf.org/html/rfc9110#section-15.6.1",
-    "title": "Internal Error Server: We are on it!",
+    "title": "Internal Server Error",
     "status": 500,
-    "detail": "The database connection is closed!"
+    "detail": "An unexpected error occurred. Use the traceId to report it.",
+    "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-00"
 }
 
 //400 bad request
@@ -40,6 +41,15 @@ Here is an example of the returned result by using the GlobalExceptionHandler:
     "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
     "title": "Bad request",
     "status": 400,
-    "detail": "The id must be greater than 0! (Parameter 'id')"
+    "detail": "The play Id must be greater than 0! (Parameter 'id')",
+    "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-00"
 }
+```
+
+For a 500 error, the exception message is **only written to the logs**, never sent to the client, because it can reveal internal details. The `traceId` links the response to the matching log entry.
+
+## Tests
+
+```sh
+dotnet test
 ```
