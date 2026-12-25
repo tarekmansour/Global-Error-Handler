@@ -25,3 +25,5 @@ app.MapGet("/plays/{id}", async (IPlaysRepository repository, int id) =>
 });
 
 app.Run();
+
+public partial class Program;
